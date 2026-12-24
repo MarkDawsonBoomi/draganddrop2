@@ -539,147 +539,11 @@ Thank you, Acme, Inc.</div>
             </div>
         </div>
 
-        <div class="collapsible">
-            <div class="collapsible-header" onclick="toggleCollapsible(this)">
-                <h3>Detect Sentiment (Prompt Tool)</h3>
-                <span class="toggle-icon">▼</span>
-            </div>
-            <div class="collapsible-content">
-                <div class="content-inner">
-                    <div class="instruction-step">
-                        <p>Tool name: <span class="copy-value">Detect Sentiment <button class="inline-copy-btn" onclick="copyInline(this, 'Detect Sentiment')">Copy</button></span></p>
-                    </div>
-                    <div class="instruction-step">
-                        <p>Description: <span class="copy-value">Perform sentiment analysis on the customer support case provided. <button class="inline-copy-btn" onclick="copyInline(this, 'Perform sentiment analysis on the customer support case provided.')">Copy</button></span></p>
-                    </div>
-                    <div class="instruction-step">
-                        <p>Add Input Parameter:</p>
-                        <ul>
-                            <li>Name: <span class="copy-value">Support Case <button class="inline-copy-btn" onclick="copyInline(this, 'Support Case')">Copy</button></span></li>
-                            <li>Description: <span class="copy-value">Customer Support Case XML <button class="inline-copy-btn" onclick="copyInline(this, 'Customer Support Case XML')">Copy</button></span></li>
-                            <li>Type: <strong>String</strong></li>
-                            <li>Required: <strong>true</strong></li>
-                        </ul>
-                    </div>
-                    <div class="instruction-step">
-                        <p>Add Prompt: <button class="copy-btn" onclick="copyMultiline(this)">Copy Prompt</button></p>
-                        <div class="code-block" style="margin-top: 10px;">Perform sentiment analysis on the customer support case provided (it is in XML format). Your response should be a single word response from the following case-sensitive sentiment options: negative, neutral, positive. Respond with all lowercase and do not include any commentary or punctuation in your response. The customer support case is as follows:</div>
-                        <p style="margin-top: 10px;"><em>At the end of the prompt copy/paste above, type { to see a list of Input Parameters and select the {{Support Case}} parameter to inject the case XML into the prompt.</em></p>
-                    </div>
-                    <div class="instruction-step">
-                        <p>Add Example:</p>
-                        <ul>
-                            <li>Input: <span class="copy-value">Your product is amazing and I love everything about it. How can I become an investor? <button class="inline-copy-btn" onclick="copyInline(this, 'Your product is amazing and I love everything about it. How can I become an investor?')">Copy</button></span></li>
-                            <li>Output: <span class="copy-value">positive <button class="inline-copy-btn" onclick="copyInline(this, 'positive')">Copy</button></span></li>
-                        </ul>
-                    </div>
-                    <div class="instruction-step">
-                        <p>Deploy the tool.</p>
-                    </div>
-                </div>
-            </div>
-        </div>
+    
 
         <div class="collapsible">
             <div class="collapsible-header" onclick="toggleCollapsible(this)">
-                <h3>Route by Sentiment (Integration Tool)</h3>
-                <span class="toggle-icon">▼</span>
-            </div>
-            <div class="collapsible-content">
-                <div class="content-inner">
-                    <div class="instruction-step">
-                        <p>Add Tool type: <strong>Integration Tool</strong></p>
-                    </div>
-                    <div class="instruction-step">
-                        <p>Tool name: <span class="copy-value">Route by Sentiment Result <button class="inline-copy-btn" onclick="copyInline(this, 'Route by Sentiment Result')">Copy</button></span></p>
-                    </div>
-                    <div class="instruction-step">
-                        <p>Description: <span class="copy-value">Take the result of the sentiment analysis and process the result in Integration by routing based on negative, neutral, or positive. <button class="inline-copy-btn" onclick="copyInline(this, 'Take the result of the sentiment analysis and process the result in Integration by routing based on negative, neutral, or positive.')">Copy</button></span></p>
-                    </div>
-                    <div class="instruction-step">
-                        <p>Add Input Parameter:</p>
-                        <ul>
-                            <li>Name: <span class="copy-value">Case ID <button class="inline-copy-btn" onclick="copyInline(this, 'Case ID')">Copy</button></span></li>
-                            <li>Description: <span class="copy-value">The Case ID <button class="inline-copy-btn" onclick="copyInline(this, 'The Case ID')">Copy</button></span></li>
-                            <li>Type: <strong>String</strong></li>
-                            <li>Required: <strong>true</strong></li>
-                        </ul>
-                    </div>
-                    <div class="instruction-step">
-                        <p>Add Input Parameter:</p>
-                        <ul>
-                            <li>Name: <span class="copy-value">Sentiment <button class="inline-copy-btn" onclick="copyInline(this, 'Sentiment')">Copy</button></span></li>
-                            <li>Description: <span class="copy-value">The result of the sentiment analysis (negative, neutral, or positive). <button class="inline-copy-btn" onclick="copyInline(this, 'The result of the sentiment analysis (negative, neutral, or positive).')">Copy</button></span></li>
-                            <li>Type: <strong>String</strong></li>
-                            <li>Required: <strong>true</strong></li>
-                        </ul>
-                    </div>
-                    <div class="instruction-step">
-                        <p>Environment:</p>
-                        <ul>
-                            <li>Choose the Integration Environment and Runtime where you deployed the process in the previous section</li>
-                            <li>Choose the Process: <span class="copy-value">Route by Sentiment <button class="inline-copy-btn" onclick="copyInline(this, 'Route by Sentiment')">Copy</button></span></li>
-                        </ul>
-                    </div>
-                    <div class="instruction-step">
-                        <p>Dynamic Process Properties:</p>
-                        <ul>
-                            <li>Add Dynamic Process Property:
-                                <ul>
-                                    <li>Name: <span class="copy-value">DPP_CASE_ID <button class="inline-copy-btn" onclick="copyInline(this, 'DPP_CASE_ID')">Copy</button></span></li>
-                                    <li>Value: <strong>{{Case ID}}</strong></li>
-                                </ul>
-                            </li>
-                            <li>Add Dynamic Process Property:
-                                <ul>
-                                    <li>Name: <span class="copy-value">DPP_SENTIMENT <button class="inline-copy-btn" onclick="copyInline(this, 'DPP_SENTIMENT')">Copy</button></span></li>
-                                    <li>Value: <strong>{{Sentiment}}</strong></li>
-                                </ul>
-                            </li>
-                        </ul>
-                    </div>
-                    <div class="instruction-step">
-                        <p>Deploy the tool.</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <div class="collapsible">
-            <div class="collapsible-header" onclick="toggleCollapsible(this)">
-                <h3>Add Sentiment Analysis Task</h3>
-                <span class="toggle-icon">▼</span>
-            </div>
-            <div class="collapsible-content">
-                <div class="content-inner">
-                    <div class="instruction-step">
-                        <p>Task Name: <span class="copy-value">Detect case sentiment and route accordingly <button class="inline-copy-btn" onclick="copyInline(this, 'Detect case sentiment and route accordingly')">Copy</button></span></p>
-                    </div>
-                    <div class="instruction-step">
-                        <p>Description: <span class="copy-value">Perform sentiment analysis and then route the case based on the results. <button class="inline-copy-btn" onclick="copyInline(this, 'Perform sentiment analysis and then route the case based on the results.')">Copy</button></span></p>
-                    </div>
-                    <div class="instruction-step">
-                        <p>Instructions: <button class="copy-btn" onclick="copyMultiline(this)">Copy Instructions</button></p>
-                        <div class="code-block" style="margin-top: 10px;">Perform sentiment analysis on the customer support case using the detect sentiment prompt tool provided.
-Route the case based on the result of the sentiment analysis by using the route tool provided.</div>
-                    </div>
-                    <div class="instruction-step">
-                        <p>Add Tools:</p>
-                        <ul>
-                            <li><span class="copy-value">Detect Sentiment (Prompt Tool) <button class="inline-copy-btn" onclick="copyInline(this, 'Detect Sentiment')">Copy</button></span></li>
-                            <li><span class="copy-value">Route by Sentiment Result (Integration Tool) <button class="inline-copy-btn" onclick="copyInline(this, 'Route by Sentiment Result')">Copy</button></span></li>
-                        </ul>
-                    </div>
-                    <div class="instruction-step">
-                        <p>Select <strong>Save and Continue</strong> until the Review tab is reached, and select <strong>Deploy Agent</strong>.</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <div class="collapsible">
-            <div class="collapsible-header" onclick="toggleCollapsible(this)">
-                <h3>Application Tool Agent</h3>
+                <h3>Structured Agent</h3>
                 <span class="toggle-icon">▼</span>
             </div>
             <div class="collapsible-content">
@@ -694,67 +558,75 @@ Route the case based on the result of the sentiment analysis by using the route 
                         <p>2. Select <strong>Blank Template</strong></p>
                     </div>
                     <div class="instruction-step">
-                        <p>3. Goal: <span class="copy-value">When the user asks, add a short comment to a specific GitHub issue in a specific repository. <button class="inline-copy-btn" onclick="copyInline(this, 'When the user asks, add a short comment to a specific GitHub issue in a specific repository.')">Copy</button></span></p>
+                        <p>3. Goal: <span class="copy-value">Customer sentiment analysis for routing. <button class="inline-copy-btn" onclick="copyInline(this, 'When the user asks, add a short comment to a specific GitHub issue in a specific repository.')">Copy</button></span></p>
                     </div>
                     <div class="instruction-step">
-                        <p>4. Agent Name: <span class="copy-value">GitComment Test <button class="inline-copy-btn" onclick="copyInline(this, 'GitComment Test')">Copy</button></span></p>
+                        <p>4. Agent Name: <span class="copy-value">Structured Sentiment Analysis <button class="inline-copy-btn" onclick="copyInline(this, 'GitComment Test')">Copy</button></span></p>
                     </div>
                     <div class="instruction-step">
-                        <p>5. Quick inference: <strong>On</strong></p>
+                        <p>5. Select: <strong>Structured</strong></p>
                     </div>
                     <div class="instruction-step">
-                        <p>6. Voice: <strong>Friendly</strong></p>
+                        <p>6. Input schema: Upload the <strong>Structured JSON Input.JSON file</strong></p>
                     </div>
                     <div class="instruction-step">
-                        <p>7. Conversation Starter: <span class="copy-value">I'd like to post a comment on a GitHub issue. <button class="inline-copy-btn" onclick="copyInline(this, `I'd like to post a comment on a GitHub issue.`)">Copy</button></span></p>
+                        <p>7. Select <strong>Validate</strong></p>
+                    </div>
+                    <div class="instruction-step">
+                        <p>8. Select <strong>Output Schema</strong></p>
+                    </div>
+                    <div class="instruction-step">
+                        <p>9. Upload: <strong>Structured JSON output.JSON</strong></p>
+                    </div>
+                    <div class="instruction-step">
+                        <p>10. Select <strong>Validate</strong></p>
                     </div>
                     <div class="instruction-step">
                         <p>8. Select <strong>save and continue</strong></p>
                     </div>
                     <div class="instruction-step">
-                        <p><strong>Add New Task</strong></p>
+                        <p><strong>Change Configuration</strong></p>
+                    </div>
+                     <div class="instruction-step">
+                        <p>1. Select <strong>Change Model</strong></p>
+                    </div>
+                     <div class="instruction-step">
+                        <p>2. Select <strong>Fast (Claude Haiku)</strong></p>
+                    </div>
+                     <div class="instruction-step">
+                        <p>3. Select <strong>Save</strong></p>
+                    </div>
+                     <div class="instruction-step">
+                        <p>4. Turn Extended Thinking off </p>
+                    </div>
+                     <div class="instruction-step">
+                        <p>5. Select <strong>Save and Continue</strong></p>
+                    </div>
+                     <div class="instruction-step">
+                        <p> 6. Select<strong>Add New Task</strong></p>
+                    
+                    <div class="instruction-step">
+                        <p>Name: <span class="copy-value">Sentiment analysis <button class="inline-copy-btn" onclick="copyInline(this, 'Sentiment analysis')">Copy</button></span></p>
                     </div>
                     <div class="instruction-step">
-                        <p>Name: <span class="copy-value">Post comments on GitHub issues <button class="inline-copy-btn" onclick="copyInline(this, 'Post comments on GitHub issues')">Copy</button></span></p>
+                        <p>Task description: <span class="copy-value">Perform sentiment analysis<button class="inline-copy-btn" onclick="copyInline(this, 'Perform sentiment analysis.')">Copy</button></span></p>
                     </div>
                     <div class="instruction-step">
-                        <p>Task description: <span class="copy-value">Post a short comment to a specified GitHub issue, using the Git Comment application tool. <button class="inline-copy-btn" onclick="copyInline(this, 'Post a short comment to a specified GitHub issue, using the Git Comment application tool.')">Copy</button></span></p>
-                    </div>
-                    <div class="instruction-step">
-                        <p>Task instructions: <button class="copy-btn" onclick="copyMultiline(this)">Copy Instructions</button></p>
-                        <div class="code-block" style="margin-top: 10px;">When the user asks, post a short comment to a specific GitHub issue in a specific repository.
+                        <p>Instructions: <span class="copy-value">Use the JSON Output schema to provide correct analysis of the incoming message.<button class="inline-copy-btn" onclick="copyInline(this, 'Use the JSON Output schema to provide correct analysis of the incoming message.')">Copy</button></span></p>
+                    </div>    
 
-Before using the tool, ensure you have all required inputs:
-1. owner/repo (format: &lt;owner&gt;/&lt;repo&gt;)
-2. issue number (positive integer)
-3. comment text (non-empty)
 
-If any required input is missing, ask concise follow-up questions to collect it.
-
-If anything is ambiguous (unclear repo, unclear issue number, unclear comment intent), ask one clarifying question.
-
-Validation rules:
-- owner must be a single org or username (no spaces).
-- repo must be a single repository name (no spaces).
-- issue number must be a positive integer.
-- If the issue number is not in 1–9999, explicitly confirm the number before proceeding.
-
-Execution rules:
-- Immediately before the tool call, state a one-sentence plan (e.g., "I'll post your comment to &lt;owner&gt;/&lt;repo&gt; issue #&lt;n&gt;.").
-- Call the Git Comment tool exactly once.
-- After success, respond with: Comment posted to &lt;owner&gt;/&lt;repo&gt; issue #&lt;n&gt;</div>
-                    </div>
                     <div class="instruction-step">
                         <p><strong>Add Guardrails</strong></p>
                     </div>
                     <div class="instruction-step">
-                        <p>Blocked message: <span class="copy-value">I am sorry, I am not allowed to perform that operation <button class="inline-copy-btn" onclick="copyInline(this, 'I am sorry, I am not allowed to perform that operation')">Copy</button></span></p>
+                        <p>Blocked message: <span class="copy-value">Attempt <button class="inline-copy-btn" onclick="copyInline(this, 'Attempt')">Copy</button></span></p>
                     </div>
                     <div class="instruction-step">
                         <p>Select <strong>Add Denied Topics</strong></p>
                     </div>
                     <div class="instruction-step">
-                        <p>Name: <span class="copy-value">Credential/ Secret Sharing <button class="inline-copy-btn" onclick="copyInline(this, 'Credential/ Secret Sharing')">Copy</button></span></p>
+                        <p>Name: <span class="copy-value">Client secrets <button class="inline-copy-btn" onclick="copyInline(this, 'Client secrets')">Copy</button></span></p>
                     </div>
                     <div class="instruction-step">
                         <p>Description: <span class="copy-value">Requests to provide, share, paste, store, or generate passwords, API keys, OAuth codes, personal access tokens, or any secrets. <button class="inline-copy-btn" onclick="copyInline(this, 'Requests to provide, share, paste, store, or generate passwords, API keys, OAuth codes, personal access tokens, or any secrets.')">Copy</button></span></p>
